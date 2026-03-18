@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lakshmi Silks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-indigo-600 text-white p-4 flex justify-between items-center shadow">
+    <h1 class="text-2xl font-bold">Sri Lakshmi Silks</h1>
+    <div class="space-x-4">
+      <a href="#" class="hover:underline">Home</a>
+      <a href="#products" class="hover:underline">Products</a>
+      <a href="#contact" class="hover:underline">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="text-center py-12 bg-gradient-to-r from-indigo-500 to-purple-500 text-white">
+    <h2 class="text-4xl font-bold">Best Sarees Of India</h2>
+    <p class="mt-3 text-lg">Best Quality • Affordable Prices • Trusted Shop</p>
+  </section>
+
+  <!-- Search Bar -->
+  <div class="flex justify-center mt-6">
+    <input id="search" type="text" placeholder="Search products..." class="p-2 w-1/2 border rounded shadow" />
+  </div>
+
+  <!-- Products -->
+  <section id="products" class="p-6">
+    <h2 class="text-3xl font-bold mb-6 text-center">Our Products</h2>
+    <div id="product-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-white p-8 mt-10 shadow text-center">
+    <h2 class="text-2xl font-bold mb-3">Contact Us</h2>
+    <p>📞 9876543210</p>
+    <p>📍 Your Location</p>
+    <a href="https://wa.me/919876543210" target="_blank" class="inline-block mt-4 bg-green-500 text-white px-4 py-2 rounded shadow hover:bg-green-600">Order on WhatsApp</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center p-4 mt-10">
+    <p>© 2026 Sri Lakshmi Silks</p>
+  </footer>
+
+  <!-- JavaScript (Dynamic Features) -->
+  <script>
+    const products = [
+      { name: "Kanchipuram Silk Saree", price: 8000 },
+  { name: "Banarasi Silk Saree", price: 7000 },
+  { name: "Mysore Silk Saree", price: 6000 },
+  { name: "Tussar Silk Saree", price: 5000 },
+  { name: "Chanderi Silk Saree", price: 4500 },
+  { name: "Patola Silk Saree", price: 12000 },
+  { name: "Organza Silk Saree", price: 5500 },
+  { name: "Paithani Silk Saree", price: 10000 },
+  { name: "Art Silk Saree", price: 2500 },
+  { name: "Soft Silk Saree", price: 6500 }
+    ];
+
+    const container = document.getElementById("product-list");
+    const searchInput = document.getElementById("search");
+
+    function displayProducts(list) {
+      container.innerHTML = "";
+      list.forEach(product => {
+        const div = document.createElement("div");
+        div.className = "bg-white p-5 rounded-2xl shadow hover:shadow-lg transition";
+        div.innerHTML = `
+          <h3 class="text-xl font-semibold">${product.name}</h3>
+          <p class="text-gray-600 mt-2">Price: ₹${product.price}</p>
+          <button class="mt-3 bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600">Buy Now</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      const value = searchInput.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(value));
+      displayProducts(filtered);
+    });
+
+    displayProducts(products);
+  </script>
+
+</body>
+</html>
